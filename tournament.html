@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mills Tournament — January 10 at Side Quest, Raleigh | Tomatillo</title>
+  <meta name="description" content="Mills tournament at Side Quest Game Lounge + Bar in downtown Raleigh, Sunday January 10, 12–3 PM. $75 first prize. Register now and practice in the free app.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/tomatillo-mark.png">
+  <meta name="theme-color" content="#234f33">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">
+        <picture>
+          <source srcset="assets/tomatillo-mark.webp" type="image/webp">
+          <img class="brand-logo" src="assets/tomatillo-mark.png" alt="" width="320" height="315">
+        </picture>
+        Tomatillo
+      </a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="tournament.html">Tournament</a>
+        <a href="notify.html">Get Notified</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="tournament">
+    <section class="t-hero">
+      <div class="wrap">
+        <span class="pill">Tomatillo presents</span>
+        <div class="hero-heading">
+          <video class="milo" muted playsinline poster="assets/milo-tournament-idle.png" aria-label="Milo the Mill peeking in">
+            <source src="assets/milo-tournament-idle.webm" type="video/webm">
+            <img src="assets/milo-tournament-idle.png" width="1000" height="1000" alt="Milo the Mill peeking in">
+          </video>
+          <div>
+            <h1>Mills Tournament</h1>
+            <p class="lede">Sunday, January 10, 2027 &middot; 12&ndash;3&nbsp;PM</p>
+          </div>
+        </div>
+        <a class="sq-host" href="http://sidequestgameloungeandbar.com/" target="_blank" rel="noopener">
+          <span>Hosted at</span>
+          <img src="assets/sidequest-logo.png" width="1023" height="557" alt="Side Quest Game Lounge + Bar">
+        </a>
+        <p class="venue"><a href="https://www.google.com/maps/search/?api=1&amp;query=317+Morgan+St+Suite+113+Raleigh+NC" target="_blank" rel="noopener">317 Morgan St, Suite 113, Downtown Raleigh</a></p>
+        <div class="event-facts" aria-label="Tournament details">
+          <p class="prize-badge"><strong>$75</strong><span>1ST PRIZE</span></p>
+          <p><strong>$5</strong><span>Pay at the door</span></p>
+          <p class="all-levels"><strong>All skill levels welcome! 🎉</strong></p>
+        </div>
+        <div class="t-register">
+          <a class="btn" id="register-btn" href="https://docs.google.com/forms/d/e/1FAIpQLScUhCxSaAmPtFzy3Zx7_rpriskOIO5HkuIN4vXpArbCc_bOBw/viewform" target="_blank" rel="noopener">Register</a>
+          <p class="fine">Walk-ins welcome while spots last</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="practice">
+      <div class="wrap">
+        <div class="practice-copy">
+          <div>
+            <h2>New to Mills?</h2>
+            <p>Learn the rules and practice free before the tournament.</p>
+          </div>
+          <a class="btn secondary" href="https://apps.apple.com/us/app/nine-mens-morris-mills/id6803911065" target="_blank" rel="noopener">Get the app</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span id="yr">2026</span> Tomatillo LLC. All rights reserved.</p>
+      <p class="foot-links">
+        <a href="privacy.html">Privacy Policy</a> ·
+        <a href="terms.html">Terms &amp; Conditions</a> ·
+        <a href="support.html">Support</a>
+      </p>
+    </div>
+    <script>
+      document.getElementById('yr').textContent = new Date().getFullYear();
+
+      const milo = document.querySelector('.hero-heading .milo');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (milo instanceof HTMLVideoElement && !reduceMotion) {
+        let motionTimer;
+        const moveThenRest = () => {
+          milo.currentTime = 0;
+          milo.play().catch(() => {});
+          motionTimer = window.setTimeout(() => {
+            milo.pause();
+            motionTimer = window.setTimeout(moveThenRest, 3600);
+          }, 1100);
+        };
+        if (milo.readyState >= 2) moveThenRest();
+        else milo.addEventListener('loadeddata', moveThenRest, { once: true });
+        document.addEventListener('visibilitychange', () => {
+          window.clearTimeout(motionTimer);
+          if (document.hidden) milo.pause();
+          else moveThenRest();
+        });
+      }
+    </script>
+  </footer>
+</body>
+</html>
